@@ -1,0 +1,31 @@
+[package]
+name = "pharos-fuzz"
+description = "libFuzzer-compatible coverage-guided mutation harness for beacon frame / IE parsing"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+pharos-core = { workspace = true }
+libfuzzer-sys = "0.4"
+arbitrary = { version = "1", features = ["derive"] }
+
+[[bin]]
+name = "ie_parser"
+path = "fuzz_targets/ie_parser.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "beacon_mutation"
+path = "fuzz_targets/beacon_mutation.rs"
+test = false
+doc = false
+bench = false
